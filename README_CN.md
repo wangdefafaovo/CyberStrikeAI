@@ -1,7 +1,9 @@
 > [!IMPORTANT]
-> **本仓库为公开镜像，已标注来源。**
-> 原始项目：[Ed1s0nZ/CyberStrikeAI](https://github.com/Ed1s0nZ/CyberStrikeAI) · Apache License 2.0。
-> 一切版权与荣誉归原作者所有。本副本由 [@wangdefafaovo](https://github.com/wangdefafaovo) 转存，仅用于备份/分发；上游仓库才是权威来源。
+> **社区存档 / 备份**
+> 原始项目：**`Ed1s0nZ/CyberStrikeAI`** · Apache License 2.0 · 此处存档版本 **1.8.1**。
+> **原仓库已被原作者删除**（github.com/Ed1s0nZ/CyberStrikeAI 现返回 404）。本副本仅用于归档备份，**一切版权归原作者 Ed1s0nZ 所有**；如原作者要求删除，本仓库将立即下架。
+> 完整性校验：见 [`CHECKSUMS.sha256`](CHECKSUMS.sha256)（仅两个 README 顶部追加了来源声明，其余文件与原版 1.8.1 逐字节一致）。
+> 其他社区副本（可交叉校验）：[chigejuzi520](https://github.com/chigejuzi520/CyberStrikeAI) · [Sycun](https://github.com/Sycun/CyberStrikeAI) · [Kxiandaoyan](https://github.com/Kxiandaoyan/CyberStrikeAI) · [langbyyi](https://github.com/langbyyi/CyberStrikeAI-SRC)
 
 <div align="center">
   <img src="images/logo.png" alt="CyberStrikeAI Logo" width="200">

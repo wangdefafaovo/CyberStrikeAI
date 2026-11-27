@@ -1,7 +1,9 @@
 > [!IMPORTANT]
-> **This repository is a public mirror with source attribution.**
-> Original project: [Ed1s0nZ/CyberStrikeAI](https://github.com/Ed1s0nZ/CyberStrikeAI) · Apache License 2.0.
-> All credit belongs to the original author(s). This copy is redistributed by [@wangdefafaovo](https://github.com/wangdefafaovo) for backup/distribution only — upstream remains the source of truth.
+> **Community archive & backup**
+> Original project: **`Ed1s0nZ/CyberStrikeAI`** · Apache License 2.0 · preserved here at version **1.8.1**.
+> The original repository has been **deleted by its author** (github.com/Ed1s0nZ/CyberStrikeAI now returns 404). This copy is kept for archival/backup purposes only; **all credit belongs to the original author Ed1s0nZ**. If the author requests removal, this repository will be taken down immediately.
+> Integrity: see [`CHECKSUMS.sha256`](CHECKSUMS.sha256). Only the two README files have a short attribution notice prepended; every other file is byte-identical to upstream 1.8.1.
+> Other community copies for cross-checking: [chigejuzi520](https://github.com/chigejuzi520/CyberStrikeAI) · [Sycun](https://github.com/Sycun/CyberStrikeAI) · [Kxiandaoyan](https://github.com/Kxiandaoyan/CyberStrikeAI) · [langbyyi](https://github.com/langbyyi/CyberStrikeAI-SRC)
 
 <div align="center">
   <img src="images/logo.png" alt="CyberStrikeAI Logo" width="200" >
