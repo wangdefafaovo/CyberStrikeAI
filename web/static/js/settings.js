@@ -173,12 +173,9 @@ function syncSettingsCustomSelect(select) {
 
 function refreshSettingsCustomSelects() {
     settingsCustomSelects.forEach((reg, select) => {
-        if (!select.isConnected) {
-            closeSettingsCustomSelect(select);
-            reg.menu.remove();
-            settingsCustomSelects.delete(select);
-            return;
-        }
+        // 元素暂时脱离文档时不要注销注册表：dataset.settingsCustomSelect 标记会残留，
+        // 导致 shouldEnhanceSettingsSelect 永远返回 false，下拉再也无法重建（1.8.1 回归）。
+        if (!select.isConnected) return;
         syncSettingsCustomSelect(select);
     });
 }
@@ -186,6 +183,18 @@ function refreshSettingsCustomSelects() {
 function enhanceSettingsSelect(select) {
     if (!shouldEnhanceSettingsSelect(select)) {
         if (select && select.dataset.settingsCustomSelect === '1') {
+            // 自愈：注册表丢失（曾被注销）时拆掉残留包装并重建，而不是静默失败。
+            if (!settingsCustomSelects.has(select)) {
+                const orphan = select.parentElement;
+                if (orphan && orphan.classList && orphan.classList.contains('settings-custom-select')) {
+                    orphan.parentNode.insertBefore(select, orphan);
+                    orphan.remove();
+                }
+                delete select.dataset.settingsCustomSelect;
+                select.removeAttribute('aria-hidden');
+                select.classList.remove('settings-native-select');
+                return enhanceSettingsSelect(select);
+            }
             syncSettingsCustomSelect(select);
         }
         return;

@@ -10711,7 +10711,7 @@ html[data-theme="dark"] .robot-binding-service-hint-icon {
 .settings-custom-select-menu--floating {
     display: block;
     position: fixed;
-    z-index: 10050;
+    z-index: 20000; /* 必须高于模态框 --app-overlay-order(10060+) */
 }
 
 .settings-custom-select-option {
