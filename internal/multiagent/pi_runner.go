@@ -424,6 +424,7 @@ func (r *piRun) run(ctx context.Context, message string) (*RunResult, error) {
 				result.Content = tooloutput.BoundWithSpill(result.Content, limit, opts)
 			}
 		}
+		result.Content = stripNUL(result.Content)
 		progress("tool_result", result.Content, map[string]any{"toolName": call.Name, "toolCallId": call.ID, "executionId": result.ExecutionID, "result": result.Content, "success": !result.IsError, "isError": result.IsError, "agentFacing": true})
 		return result, err
 	}
@@ -583,4 +584,15 @@ func (r *piRun) run(ctx context.Context, message string) (*RunResult, error) {
 		progress("agent_reply", res.Response, map[string]any{"agentName": r.agentID})
 	}
 	return out, runErr
+}
+
+// stripNUL removes NUL (U+0000) bytes from model-facing text. Tools can stream
+// binary output (e.g. /proc/<pid>/cmdline, ELF headers); upstream providers
+// reject prompts containing NUL with "Prompt text cannot contain a NUL
+// (U+0000) character." and the whole turn fails with a 400.
+func stripNUL(s string) string {
+	if !strings.ContainsRune(s, 0) {
+		return s
+	}
+	return strings.ReplaceAll(s, "\x00", "")
 }
